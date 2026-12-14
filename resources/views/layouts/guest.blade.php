@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
+
     <title>{{ config('app.name', 'SOFT SOLUTIONS Tech & Ingénierie') }}</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,14 +33,9 @@
 
             {{-- Top Navbar: Logo + Back to site --}}
             <div class="relative z-10 flex items-center justify-between gap-4 max-w-lg lg:max-w-none mx-auto lg:mx-0 w-full">
-                <a href="{{ route('home') }}" class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-600 flex items-center justify-center text-white font-extrabold text-lg shadow">
-                        SS
-                    </div>
-                    <div>
-                        <span class="block font-extrabold tracking-tight leading-none text-white">SOFT SOLUTIONS</span>
-                        <span class="block text-[11px] font-medium text-emerald-400 mt-0.5">Tech & Ingénierie</span>
-                    </div>
+                <a href="{{ route('home') }}" class="flex flex-col items-center gap-2">
+                    <x-application-logo class="h-16 w-auto object-contain" />
+                    <span class="font-extrabold text-slate-200 tracking-tight">SOFT SOLUTIONS</span>
                 </a>
 
                 <a href="{{ route('home') }}" class="text-xs font-semibold text-slate-300 hover:text-white transition">

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 680" width="500" height="680">
+  <defs>
+    
+    <linearGradient id="leftWaveGrad" x1="0%" y1="45%" x2="100%" y2="55%">
+      <stop offset="0%" stop-color="#020b69" />
+      <stop offset="35%" stop-color="#0055c4" />
+      <stop offset="52%" stop-color="#2bb8ff" />
+      <stop offset="68%" stop-color="#004eb8" />
+      <stop offset="100%" stop-color="#020a5c" />
+    </linearGradient>
+
+    
+    <linearGradient id="centerWaveGrad" x1="15%" y1="30%" x2="85%" y2="75%">
+      <stop offset="0%" stop-color="#f7a800" />
+      <stop offset="38%" stop-color="#ffca18" />
+      <stop offset="52%" stop-color="#ffe761" />
+      <stop offset="72%" stop-color="#f58200" />
+      <stop offset="100%" stop-color="#b82900" />
+    </linearGradient>
+
+    
+    <linearGradient id="rightWaveGrad" x1="10%" y1="35%" x2="95%" y2="65%">
+      <stop offset="0%" stop-color="#0068c9" />
+      <stop offset="35%" stop-color="#00a2f3" />
+      <stop offset="55%" stop-color="#6ce0ff" />
+      <stop offset="75%" stop-color="#0082d9" />
+      <stop offset="100%" stop-color="#003d99" />
+    </linearGradient>
+  </defs>
+
+  
+  <path fill="url(#leftWaveGrad)" d="M 75,275 C 15,345 12,425 78,495 C 145,565 132,630 58,675 C 158,645 225,575 212,505 C 198,435 125,405 88,355 C 62,320 68,295 75,275 Z" />
+
+  
+  <path fill="url(#centerWaveGrad)" d="M 140,155 C 68,235 65,335 148,415 C 232,495 235,585 150,658 C 265,632 352,555 332,455 C 312,355 210,320 158,255 C 128,215 132,180 140,155 Z" />
+
+  
+  <path fill="url(#rightWaveGrad)" d="M 245,15 C 152,105 142,225 245,325 C 350,425 362,535 250,628 C 392,595 492,495 468,375 C 444,255 322,215 262,135 C 230,90 235,45 245,15 Z" />
+</svg>

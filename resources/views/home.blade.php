@@ -6,182 +6,20 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>SOFT SOLUTIONS Tech & Ingénierie | Niamey, Niger</title>
 
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <style>[x-cloak] { display: none !important; }</style>
 </head>
-<body class="font-['Inter'] text-slate-800 bg-white antialiased" x-data="{ mobileMenu: false, quoteModal: false, quoteSubject: '' }">
+<body class="font-['Inter'] text-slate-800 bg-white antialiased" x-data="{ quoteModal: false, quoteSubject: '' }">
 
-    {{-- TOP UTILITY BAR --}}
-    <div class="bg-[#0B192C] text-slate-300 text-xs py-2 border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap justify-between items-center gap-2">
-            <div class="flex flex-wrap items-center gap-4">
-                <span>🇳🇪 Niamey, Niger</span>
-                <a href="tel:+22796227914" class="hover:text-white transition">Tél: +227 96 22 79 14</a>
-                <a href="mailto:kader.hamidou@softsolutions.ne" class="hidden md:inline hover:text-white transition">Email: kader.hamidou@softsolutions.ne</a>
-                <span class="hidden xl:inline text-slate-400">CEO & Fondateur: HAMIDOU DOULA Kader</span>
-            </div>
-            <div class="flex items-center gap-2 font-semibold">
-                <a href="{{ route('lang.switch', 'fr') }}" class="{{ app()->getLocale() === 'fr' ? 'text-emerald-400' : 'hover:text-white' }}">FR</a>
-                <span class="text-slate-600">|</span>
-                <a href="{{ route('lang.switch', 'en') }}" class="{{ app()->getLocale() === 'en' ? 'text-emerald-400' : 'hover:text-white' }}">EN</a>
-            </div>
-        </div>
-    </div>
-
-    {{-- MAIN NAVIGATION BAR --}}
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            {{-- Brand Logo --}}
-            <a href="{{ route('home') }}" class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0B192C] to-emerald-600 flex items-center justify-center text-white font-extrabold text-lg shadow">
-                    SS
-                </div>
-                <div>
-                    <span class="block font-extrabold text-slate-900 tracking-tight leading-none">SOFT SOLUTIONS</span>
-                    <span class="block text-[11px] font-medium text-emerald-600 mt-0.5">Tech & Ingénierie</span>
-                </div>
-            </a>
-
-            {{-- Desktop Nav Links --}}
-            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold">
-                <a href="{{ route('home') }}" class="text-emerald-600 transition">
-                    {{ app()->getLocale() === 'en' ? 'Home' : 'Accueil' }}
-                </a>
-                <a href="{{ route('products.index') }}" class="text-slate-700 hover:text-emerald-600 transition">
-                    {{ app()->getLocale() === 'en' ? 'Products' : 'Produits' }}
-                </a>
-                <a href="{{ route('formations.index') }}" class="text-slate-700 hover:text-emerald-600 transition">
-                    {{ app()->getLocale() === 'en' ? 'Training' : 'Formations' }}
-                </a>
-                <a href="#consulting" class="text-slate-700 hover:text-emerald-600 transition">Consulting</a>
-                <a href="#apropos" class="text-slate-700 hover:text-emerald-600 transition">
-                    {{ app()->getLocale() === 'en' ? 'About' : 'À propos' }}
-                </a>
-            </nav>
-
-            {{-- Auth & Contact CTAs --}}
-            <div class="hidden lg:flex items-center gap-3">
-                @auth
-                    <div x-data="{ userDropdown: false }"
-                        @mouseenter="userDropdown = true"
-                        @mouseleave="userDropdown = false"
-                        class="relative">
-
-                        {{-- User Icon Trigger Button --}}
-                        <button type="button"
-                                @click="userDropdown = !userDropdown"
-                                aria-label="User menu"
-                                title="{{ auth()->user()->name }}"
-                                class="w-10 h-10 rounded-full bg-[#0B192C] hover:bg-emerald-600 text-white flex items-center justify-center shadow-sm border border-slate-200 transition focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                            </svg>
-                        </button>
-
-                        {{-- Dropdown Menu (Profile, Dashboard, Log Out) --}}
-                        <div x-show="userDropdown"
-                            x-cloak
-                            x-transition:enter="transition ease-out duration-150"
-                            x-transition:enter-start="opacity-0 translate-y-1"
-                            x-transition:enter-end="opacity-100 translate-y-0"
-                            x-transition:leave="transition ease-in duration-100"
-                            x-transition:leave-start="opacity-100 translate-y-0"
-                            x-transition:leave-end="opacity-0 translate-y-1"
-                            class="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-slate-200 py-2 z-50">
-
-                            {{-- User Info Header --}}
-                            <div class="px-4 py-2.5 border-b border-slate-100">
-                                <p class="text-xs font-bold text-slate-900 truncate">{{ auth()->user()->name }}</p>
-                                <p class="text-[11px] font-semibold text-emerald-600 uppercase">{{ auth()->user()->role->value }}</p>
-                            </div>
-
-                            {{-- Profile --}}
-                            <a href="{{ route('profile.edit') }}"
-                            class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-emerald-600 transition">
-                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                                </svg>
-                                <span>{{ app()->getLocale() === 'en' ? 'Profile' : 'Profil' }}</span>
-                            </a>
-
-                            {{-- Dashboard --}}
-                            <a href="{{ route('dashboard') }}"
-                            class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-emerald-600 transition">
-                                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
-                                </svg>
-                                <span>Dashboard</span>
-                            </a>
-
-                            <div class="my-1 border-t border-slate-100"></div>
-
-                            {{-- Log Out --}}
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button type="submit"
-                                        class="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50 transition text-left">
-                                    <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
-                                    </svg>
-                                    <span>{{ app()->getLocale() === 'en' ? 'Log Out' : 'Se déconnecter' }}</span>
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                @else
-                    <a href="{{ route('login') }}" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 px-3 py-2">
-                        {{ app()->getLocale() === 'en' ? 'Log in' : 'Se connecter' }}
-                    </a>
-                @endauth
-
-                <button type="button" @click="quoteSubject = ''; quoteModal = true"
-                    class="bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition">
-                    {{ app()->getLocale() === 'en' ? 'Contact Us' : 'Contactez-nous' }}
-                </button>
-            </div>
-
-            {{-- Mobile Hamburger --}}
-            <button @click="mobileMenu = !mobileMenu" class="lg:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-            </button>
-        </div>
-
-        {{-- Mobile Menu --}}
-        <div x-show="mobileMenu" x-cloak class="lg:hidden bg-white border-t border-slate-200 px-4 py-4 space-y-2 text-sm font-semibold">
-            <a href="{{ route('home') }}" class="block py-2 text-emerald-600">{{ app()->getLocale() === 'en' ? 'Home' : 'Accueil' }}</a>
-            <a href="{{ route('products.index') }}" class="block py-2 text-slate-700">{{ app()->getLocale() === 'en' ? 'Products' : 'Produits' }}</a>
-            <a href="{{ route('formations.index') }}" class="block py-2 text-slate-700">{{ app()->getLocale() === 'en' ? 'Training' : 'Formations' }}</a>
-            <a href="#apropos" class="block py-2 text-slate-700">{{ app()->getLocale() === 'en' ? 'About' : 'À propos' }}</a>
-            @auth
-            <div class="pt-2 border-t border-slate-100 space-y-1">
-                <a href="{{ route('profile.edit') }}" class="block py-2 text-slate-700">
-                    {{ app()->getLocale() === 'en' ? 'Profile' : 'Profil' }}
-                </a>
-                <a href="{{ route('dashboard') }}" class="block py-2 text-blue-600">Dashboard</a>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="block w-full text-left py-2 text-red-600">
-                        {{ app()->getLocale() === 'en' ? 'Log Out' : 'Se déconnecter' }}
-                    </button>
-                </form>
-            </div>
-            @else
-                <a href="{{ route('login') }}" class="block py-2 text-slate-700">
-                    {{ app()->getLocale() === 'en' ? 'Log in' : 'Se connecter' }}
-                </a>
-            @endauth
-
-        </div>
-
-        
-
-    </header>
+    {{-- SHARED NAVIGATION BAR --}}
+    @include('layouts.navigation')
 
     {{-- FLASH NOTIFICATION --}}
     @if(session('success'))
-        <div class="bg-emerald-600 text-white text-sm font-medium py-3 px-4 text-center shadow">
+        <div class="bg-blue-600 text-white text-sm font-medium py-3 px-4 text-center shadow">
             {{ session('success') }}
         </div>
     @endif
@@ -260,7 +98,7 @@
         {{-- Slide Content --}}
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 relative z-10 w-full">
             <div class="max-w-2xl">
-                <span class="inline-block text-xs font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-3 py-1 rounded-full mb-4"
+                <span class="inline-block text-xs font-bold tracking-wider uppercase bg-amber-500/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full mb-4"
                     x-text="{{ app()->getLocale() === 'en' ? 'slides[activeSlide].badgeEn' : 'slides[activeSlide].badgeFr' }}">
                 </span>
 
@@ -297,7 +135,7 @@
         <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
             <template x-for="(slide, index) in slides" :key="index">
                 <button type="button" @click="activeSlide = index"
-                    :class="activeSlide === index ? 'w-8 bg-emerald-400' : 'w-2.5 bg-white/50 hover:bg-white'"
+                    :class="activeSlide === index ? 'w-8 bg-amber-400' : 'w-2.5 bg-white/50 hover:bg-white'"
                     class="h-2.5 rounded-full transition-all duration-300"
                     :aria-label="'Slide ' + (index + 1)">
                 </button>
@@ -360,7 +198,7 @@
     <section id="apropos" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-                <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+                <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-50 border border-amber-200/60 px-3 py-1 rounded-full">
                     SOFT SOLUTIONS NIGER
                 </span>
                 <h2 class="text-3xl font-extrabold text-slate-900 mt-3">
@@ -387,22 +225,13 @@
                 </div>
             </div>
 
-            <!-- <div class="rounded-2xl overflow-hidden shadow-xl bg-slate-100 border border-slate-200 aspect-video flex items-center justify-center">
-                <div class="p-8 text-center">
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#0B192C] text-emerald-400 flex items-center justify-center font-extrabold text-2xl mb-4">
-                        SS
-                    </div>
-                    <p class="font-bold text-slate-900 text-lg">Centre de Formation & Ingénierie</p>
-                    <p class="text-sm text-slate-500 mt-1">Niamey, République du Niger</p>
-                </div>
-            </div> -->
             <div class="rounded-2xl overflow-hidden shadow-xl border border-slate-200 aspect-video relative group">
                 <img src="{{ asset('images/salle_de_formation_Nyameiy_2022.jpg') }}"
                     alt="Salle de formation Soft Solutions Niamey"
                     class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                 <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#0B192C]/85 to-transparent p-4">
                     <p class="text-white text-sm font-bold">Centre de Formation Soft Solutions</p>
-                    <p class="text-emerald-300 text-xs">Niamey, République du Niger</p>
+                    <p class="text-amber-300 text-xs">Niamey, République du Niger</p>
                 </div>
             </div>
         </div>
@@ -418,7 +247,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-6 flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">01</div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-400/20 flex items-center justify-center font-bold shrink-0">01</div>
                     <div>
                         <h3 class="font-bold text-lg">Conseil & Analyse</h3>
                         <p class="text-sm text-slate-300 mt-1">Évaluation approfondie de vos besoins logiciels et matériels pour les projets d'ingénierie et de gestion.</p>
@@ -426,7 +255,7 @@
                 </div>
 
                 <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-6 flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">02</div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-400/20 flex items-center justify-center font-bold shrink-0">02</div>
                     <div>
                         <h3 class="font-bold text-lg">Matériels & Logiciels</h3>
                         <p class="text-sm text-slate-300 mt-1">Licences officielles et équipements de pointe certifiés Autodesk, Trimble, Plaxis, Sage et Microsoft.</p>
@@ -434,7 +263,7 @@
                 </div>
 
                 <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-6 flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">03</div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-400/20 flex items-center justify-center font-bold shrink-0">03</div>
                     <div>
                         <h3 class="font-bold text-lg">Cybersécurité</h3>
                         <p class="text-sm text-slate-300 mt-1">Protection des données, sauvegardes et conformité de votre infrastructure informatique.</p>
@@ -442,7 +271,7 @@
                 </div>
 
                 <div class="bg-slate-800/60 border border-slate-700/80 rounded-2xl p-6 flex items-start gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">04</div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 border border-amber-400/20 flex items-center justify-center font-bold shrink-0">04</div>
                     <div>
                         <h3 class="font-bold text-lg">Formation & Assistance</h3>
                         <p class="text-sm text-slate-300 mt-1">Montée en compétence de vos équipes et support technique réactif au Niger.</p>
@@ -456,7 +285,7 @@
     <section id="produits" class="py-20 bg-slate-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
-                <span class="text-xs font-bold tracking-wider uppercase text-emerald-600">
+                <span class="text-xs font-bold tracking-wider uppercase text-amber-600">
                     {{ app()->getLocale() === 'en' ? 'OUR PRODUCTS' : 'NOS PRODUITS' }}
                 </span>
                 <h2 class="text-3xl font-extrabold text-slate-900 mt-1">
@@ -487,7 +316,7 @@
                                 <p class="text-xs text-slate-600 mt-2 line-clamp-3">{{ $product->description }}</p>
 
                                 @if($product->is_official)
-                                    <span class="inline-block mt-3 text-[11px] font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full">
+                                    <span class="inline-block mt-3 text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/70 px-2.5 py-0.5 rounded-full">
                                         {{ app()->getLocale() === 'en' ? 'Official License' : 'Licence officielle' }}
                                     </span>
                                 @endif
@@ -505,7 +334,7 @@
                     <div class="col-span-4 text-center py-8 bg-white rounded-2xl border border-dashed border-slate-300">
                         <p class="text-sm text-slate-500">Aucun produit enregistré pour le moment.</p>
                         @can('create', App\Models\Product::class)
-                            <a href="{{ route('products.create') }}" class="inline-block mt-3 text-xs font-bold text-emerald-600 hover:underline">
+                            <a href="{{ route('products.create') }}" class="inline-block mt-3 text-xs font-bold text-blue-600 hover:underline">
                                 + Ajouter votre premier produit
                             </a>
                         @endcan
@@ -516,7 +345,7 @@
             {{-- BOUTON REDIRECTION VERS PAGE PRODUITS --}}
             <div class="mt-10 text-center">
                 <a href="{{ route('products.index') }}"
-                    class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold px-7 py-3.5 rounded-xl shadow-md transition">
+                    class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-7 py-3.5 rounded-xl shadow-md transition">
                     <span>{{ app()->getLocale() === 'en' ? 'Discover all our products' : 'Découvrez tous nos produits' }}</span>
                     <span>&rarr;</span>
                 </a>
@@ -528,7 +357,7 @@
     <section id="formations" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
-                <span class="text-xs font-bold tracking-wider uppercase text-emerald-600">
+                <span class="text-xs font-bold tracking-wider uppercase text-amber-600">
                     {{ app()->getLocale() === 'en' ? 'OUR TRAINING' : 'NOS FORMATIONS' }}
                 </span>
                 <h2 class="text-3xl font-extrabold text-slate-900 mt-1">
@@ -568,7 +397,7 @@
                     <div class="col-span-4 text-center py-8 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
                         <p class="text-sm text-slate-500">Aucune formation enregistrée pour le moment.</p>
                         @can('create', App\Models\Formation::class)
-                            <a href="{{ route('formations.create') }}" class="inline-block mt-3 text-xs font-bold text-emerald-600 hover:underline">
+                            <a href="{{ route('formations.create') }}" class="inline-block mt-3 text-xs font-bold text-blue-600 hover:underline">
                                 + Ajouter votre première formation
                             </a>
                         @endcan
@@ -587,43 +416,88 @@
         </div>
     </section>
 
-    {{-- FOOTER --}}
-    <!-- <footer class="bg-[#0B192C] text-slate-300 pt-14 pb-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
-            <div>
-                <h4 class="text-white font-bold text-lg">SOFT SOLUTIONS</h4>
-                <p class="text-xs text-emerald-400 mb-3">Tech & Ingénierie</p>
-                <p class="text-sm text-slate-400">Solutions technologiques et formations de pointe au Niger.</p>
+    {{-- PRE-FOOTER CTA & NEWSLETTER BANNER (HOME PAGE ONLY) --}}
+    <section aria-label="{{ app()->getLocale() === 'en' ? 'Quote request and newsletter' : 'Demande de devis et newsletter' }}" class="w-full">
+        {{-- Top Dark Blue CTA Strip --}}
+        <div class="relative overflow-hidden bg-[#0B192C] text-white border-t border-slate-800">
+            <div class="absolute inset-0 opacity-15 bg-cover bg-center pointer-events-none"
+                 style="background-image: url('{{ asset('images/hero/hero-bg.avif') }}');">
             </div>
-            <div>
-                <h5 class="text-white font-semibold mb-3">Liens Rapides</h5>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="{{ route('home') }}" class="hover:text-emerald-400">Accueil</a></li>
-                    <li><a href="{{ route('products.index') }}" class="hover:text-emerald-400">Produits</a></li>
-                    <li><a href="{{ route('formations.index') }}" class="hover:text-emerald-400">Formations</a></li>
-                    <li><a href="#apropos" class="hover:text-emerald-400">À propos</a></li>
-                </ul>
-            </div>
-            <div>
-                <h5 class="text-white font-semibold mb-3">Nos Secteurs</h5>
-                <ul class="space-y-2 text-sm text-slate-400">
-                    <li>BTP & Génie Civil</li>
-                    <li>Mines & Géologie</li>
-                    <li>Topographie</li>
-                    <li>Comptabilité & Gestion</li>
-                </ul>
-            </div>
-            <div>
-                <h5 class="text-white font-semibold mb-3">Contact & Direction</h5>
-                <p class="text-sm text-slate-400">HAMIDOU DOULA Kader - CEO & Fondateur</p>
-                <p class="text-sm mt-1">+227 96 22 79 14</p>
-                <p class="text-sm">kader.hamidou@softsolutions.ne</p>
-                <p class="text-sm text-slate-400 mt-1">Niamey, Niger</p>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#081526]/95 via-[#0B192C]/85 to-[#0B192C]/65 pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 md:py-11 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                        {{ app()->getLocale() === 'en' ? 'Ready to Launch Your Project?' : 'Prêt à démarrer votre projet ?' }}
+                    </h2>
+                    <p class="mt-1.5 text-sm sm:text-base text-slate-300 max-w-2xl">
+                        {{ app()->getLocale() === 'en'
+                            ? 'Get a free, no-obligation quote for business management, BIM, or engineering software today.'
+                            : 'Obtenez dès aujourd\'hui un devis gratuit et sans engagement pour vos logiciels de gestion, d\'ingénierie ou d\'architecture.' }}
+                    </p>
+                </div>
+
+                <div class="shrink-0">
+                    <button type="button"
+                            @click="quoteSubject = ''; quoteModal = true"
+                            class="inline-flex items-center gap-2.5 bg-[#FF6B1A] hover:bg-[#e55a0e] text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg transition duration-150 cursor-pointer">
+                        <span>{{ app()->getLocale() === 'en' ? 'Get a Free Quote' : 'Demander un devis gratuit' }}</span>
+                        <x-heroicon-o-arrow-right class="w-4 h-4 stroke-[2.5]" />
+                    </button>
+                </div>
             </div>
         </div>
-        <p class="text-center text-xs text-slate-500 mt-6">© {{ date('Y') }} Soft Solutions Niger. Tous droits réservés.</p>
-    </footer> -->
-    @include('layouts.footer')
+
+        {{-- Bottom White Newsletter Strip --}}
+        <div class="bg-white border-t border-b border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col lg:flex-row items-center justify-between gap-4">
+                {{-- Left Icon + Title + Description --}}
+                <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-4">
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-orange-200 bg-orange-50 text-[#FF6B1A]">
+                            <x-heroicon-o-envelope class="w-5 h-5" />
+                        </span>
+                        <span class="font-extrabold text-slate-900 text-base whitespace-nowrap">
+                            {{ app()->getLocale() === 'en' ? 'Stay in the Loop' : 'Restez informé' }}
+                        </span>
+                    </div>
+
+                    <span class="hidden sm:inline-block h-5 w-px bg-slate-200"></span>
+
+                    <p class="text-sm text-slate-600">
+                        {{ app()->getLocale() === 'en'
+                            ? 'Get software updates, technical tips, and special offers from SOFT SOLUTIONS.'
+                            : 'Recevez nos actualités, conseils techniques et offres exclusives sur les logiciels Sage, Autodesk et solutions métiers de SOFT SOLUTIONS.' }}
+                    </p>
+                </div>
+
+                {{-- Right Email Subscription Form --}}
+                <form action="{{ Route::has('newsletter.subscribe') ? route('newsletter.subscribe') : '#' }}"
+                      method="POST"
+                      class="w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+                    @csrf
+                    <label for="newsletter-email" class="sr-only">
+                        {{ app()->getLocale() === 'en' ? 'Email address' : 'Adresse e-mail' }}
+                    </label>
+                    <input id="newsletter-email"
+                           name="email"
+                           type="email"
+                           required
+                           placeholder="{{ app()->getLocale() === 'en' ? 'Enter your email address' : 'Entrez votre adresse e-mail' }}"
+                           class="w-full sm:w-64 px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF6B1A] focus:border-[#FF6B1A]">
+                    <button type="submit"
+                            class="px-5 py-2.5 bg-[#FF6B1A] hover:bg-[#e55a0e] text-white font-bold text-sm rounded-lg transition duration-150 whitespace-nowrap cursor-pointer">
+                        {{ app()->getLocale() === 'en' ? 'Subscribe' : 'S\'abonner' }}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section> 
+
+    {{-- FOOTER --}}
+    <div id="contact">
+        @include('layouts.footer')
+    </div>
 
     {{-- QUOTE MODAL --}}
     <div x-show="quoteModal" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
@@ -645,37 +519,37 @@
                     </label>
                     <input type="text" name="selected_items" x-model="quoteSubject" required
                         placeholder="{{ app()->getLocale() === 'en' ? 'E.g., AutoCAD 2024, Revit BIM...' : 'Ex: AutoCAD 2024, Formation Revit BIM...' }}"
-                        class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+                        class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:border-blue-500 focus:ring-blue-500">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">{{ app()->getLocale() === 'en' ? 'Full Name *' : 'Nom complet *' }}</label>
-                        <input type="text" name="full_name" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+                        <input type="text" name="full_name" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:border-blue-500 focus:ring-blue-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">{{ app()->getLocale() === 'en' ? 'Company' : 'Entreprise' }}</label>
-                        <input type="text" name="company" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+                        <input type="text" name="company" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:border-blue-500 focus:ring-blue-500">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Email *</label>
-                        <input type="email" name="email" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+                        <input type="email" name="email" required class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:border-blue-500 focus:ring-blue-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">{{ app()->getLocale() === 'en' ? 'Phone / WhatsApp *' : 'Téléphone *' }}</label>
-                        <input type="text" name="phone" required placeholder="+227 ..." class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2">
+                        <input type="text" name="phone" required placeholder="+227 ..." class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 focus:border-blue-500 focus:ring-blue-500">
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">{{ app()->getLocale() === 'en' ? 'Message' : 'Précisions' }}</label>
-                    <textarea name="message" rows="2" class="w-full text-sm border border-slate-200 rounded-lg p-2.5"></textarea>
+                    <textarea name="message" rows="2" class="w-full text-sm border border-slate-200 rounded-lg p-2.5 focus:border-blue-500 focus:ring-blue-500"></textarea>
                 </div>
 
-                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded-xl transition">
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl transition">
                     {{ app()->getLocale() === 'en' ? 'Submit Quote Request' : 'Envoyer la demande de devis' }}
                 </button>
             </form>
